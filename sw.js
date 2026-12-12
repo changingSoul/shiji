@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'shiji-' + self.registration.scope + '-';
-const CACHE_NAME = CACHE_PREFIX + 'v2';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './shiji-icon.svg', './shiji-icon-192.png', './shiji-icon-512.png'];
+const CACHE_NAME = CACHE_PREFIX + 'v3';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './shiji-rice.svg', './shiji-rice-192.png', './shiji-rice-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
