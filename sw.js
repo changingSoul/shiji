@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'shiji-' + self.registration.scope + '-';
-const CACHE_NAME = CACHE_PREFIX + 'v3';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './shiji-rice.svg', './shiji-rice-192.png', './shiji-rice-512.png'];
+const CACHE_NAME = CACHE_PREFIX + 'v4';
+const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -9,5 +9,6 @@ self.addEventListener('activate', event => {
 });
 self.addEventListener('fetch', event => {
   if(event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
-  event.respondWith(caches.open(CACHE_NAME).then(cache => cache.match(event.request)).then(cached => cached || fetch(event.request)));
+  event.respondWith(caches.open(CACHE_NAME).then(cache => cache.match(event.request,{ignoreSearch:true})).then(cached => cached || fetch(event.request)));
 });
+
